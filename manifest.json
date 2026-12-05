@@ -1,0 +1,17 @@
+{
+  "name": "Дневник Тревора Бельмонта (1476)",
+  "short_name": "Дневник 1476",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#110d0c",
+  "theme_color": "#14100e",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "img/00_art_hayloft.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
