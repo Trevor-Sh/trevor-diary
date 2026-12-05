@@ -48,7 +48,7 @@
       padding: max(36px, env(safe-area-inset-top)) 28px max(34px, var(--safe-bottom));
       background:
         radial-gradient(circle at 50% 42%, rgba(139, 30, 36, 0.18), transparent 65%),
-        url('img/ui_cover_leather.jpg') center center / cover no-repeat;
+        url('img/ui_cover_leather.jpg.jpg') center center / cover no-repeat;
       color: var(--silver);
       text-align: center;
       transition: opacity 0.6s ease, transform 0.6s ease;
@@ -209,12 +209,12 @@
       color: #fff;
     }
 
-    /* ===== ФИКСИРОВАННЫЙ ФОН ПЕРГАМЕНТА (НЕ ОБРЫВАЕТСЯ НА ДЛИННЫХ ГЛАВАХ) ===== */
+    /* ===== ФИКСИРОВАННЫЙ ФОН ПЕРГАМЕНТА ===== */
     #parchment-bg {
       position: fixed;
       inset: 0;
       z-index: 0;
-      background: url('img/ui_page_parchment.jpg') center center / cover no-repeat;
+      background: url('img/ui_page_parchment.jpg.jpg') center center / cover no-repeat;
       pointer-events: none;
     }
 
@@ -280,7 +280,6 @@
       font-size: 15px;
     }
 
-    /* Заметка на полях */
     .note-trigger {
       display: flex;
       align-items: center;
@@ -470,7 +469,7 @@
       overflow-y: auto;
       background:
         linear-gradient(180deg, rgba(0, 0, 0, 0.06) 0%, transparent 8%),
-        url('img/ui_page_parchment.jpg') center center / cover no-repeat;
+        url('img/ui_page_parchment.jpg.jpg') center center / cover no-repeat;
       color: var(--ink);
       border-top: 3px solid #281a11;
       border-radius: 14px 14px 0 0;
@@ -485,7 +484,7 @@
     .bottom-sheet.boss-sheet {
       background:
         radial-gradient(ellipse at top, rgba(139, 30, 36, 0.14), transparent 70%),
-        url('img/ui_page_parchment.jpg') center center / cover no-repeat;
+        url('img/ui_page_parchment.jpg.jpg') center center / cover no-repeat;
       border-top: 3px solid var(--crimson);
     }
 
@@ -736,275 +735,4 @@
           filter.frequency.value = 1150;
           master.gain.setTargetAtTime(0.045, ctx.currentTime, 0.8);
         } else if (sceneName === 'tavern') {
-          filter.type = 'bandpass';
-          filter.frequency.value = 420;
-          filter.Q.value = 1.2;
-          master.gain.setTargetAtTime(0.06, ctx.currentTime, 0.8);
-        } else {
-          filter.type = 'bandpass';
-          filter.frequency.value = 580;
-          filter.Q.value = 2.4;
-          master.gain.setTargetAtTime(0.05, ctx.currentTime, 0.8);
-        }
-
-        src.connect(filter);
-        filter.connect(master);
-        master.connect(ctx.destination);
-        src.start();
-
-        this.ambientGain = master;
-        this.ambientNodes = [src];
-      },
-
-      playSfx(type = 'paper') {
-        if (!this.enabled) return;
-        this.initCtx();
-        if (!this.ctx) return;
-        const ctx = this.ctx;
-        const now = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-
-        if (type === 'paper') {
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(320, now);
-          osc.frequency.exponentialRampToValueAtTime(140, now + 0.09);
-          gain.gain.setValueAtTime(0.06, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
-        } else {
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(520, now);
-          osc.frequency.exponentialRampToValueAtTime(220, now + 0.14);
-          gain.gain.setValueAtTime(0.08, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
-        }
-
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.16);
-      }
-    };
-
-    const sheet = document.getElementById('bottom-sheet');
-    const backdrop = document.getElementById('sheet-backdrop');
-
-    function openSheet({ kicker, title, html, boss = false }) {
-      SoundEngine.playSfx('paper');
-      document.getElementById('sheet-kicker').textContent = kicker || '';
-      document.getElementById('sheet-title').textContent = title || '';
-      document.getElementById('sheet-body').innerHTML = html || '';
-      sheet.classList.toggle('boss-sheet', boss);
-      sheet.classList.add('open');
-      backdrop.classList.add('open');
-      sheet.setAttribute('aria-hidden', 'false');
-    }
-
-    function closeSheet() {
-      sheet.classList.remove('open');
-      backdrop.classList.remove('open');
-      sheet.setAttribute('aria-hidden', 'true');
-    }
-
-    backdrop.addEventListener('click', closeSheet);
-
-    let currentChapterId = null;
-
-    function getLoadedIds() {
-      return CHAPTER_SLOTS.map(s => s.id).filter(id => !!window.BOOK_CHAPTERS[id]);
-    }
-
-    function renderChapter(id) {
-      const ch = window.BOOK_CHAPTERS[id];
-      const root = document.getElementById('chapter-root');
-      if (!ch) {
-        root.innerHTML = '<p>Глава пока не загружена в папку <code>chapters/</code>.</p>';
-        return;
-      }
-
-      currentChapterId = id;
-      localStorage.setItem('trevor_last_chapter', id);
-      document.getElementById('topbar-title').textContent = ch.shortTitle || ch.title;
-
-      let html = `
-        <div class="chapter-part">${ch.part || ''}</div>
-        <h1 class="chapter-title">${ch.title}</h1>
-        <div class="chapter-date">${ch.date || ''}</div>
-        <div class="prose">
-      `;
-
-      ch.blocks.forEach((b, idx) => {
-        if (b.type === 'p') {
-          html += `<p data-scene="${b.scene || ch.defaultScene || ''}">${b.text}</p>`;
-        } else if (b.type === 'break') {
-          html += `<p class="scene-break">✦ ✦ ✦</p>`;
-        } else if (b.type === 'note') {
-          const isBoss = !!b.boss;
-          html += `
-            <button class="note-trigger ${isBoss ? 'boss-note' : ''}" data-note-idx="${idx}">
-              <span>${b.title}</span>
-              <span class="note-badge">${isBoss ? 'Разбор боя' : 'На полях'}</span>
-            </button>
-          `;
-        } else if (b.type === 'art') {
-          const pinsHtml = (b.pins || []).map((p, pIdx) => `
-            <button class="art-pin" style="left:${p.x}%; top:${p.y}%;" data-art-idx="${idx}" data-pin-idx="${pIdx}">${pIdx + 1}</button>
-          `).join('');
-          html += `
-            <figure class="art-block" data-scene="${b.scene || ch.defaultScene || ''}">
-              <div class="art-viewport">
-                <img class="art-img" src="${b.src}" alt="${b.caption || ''}" onerror="this.style.opacity=0; this.nextElementSibling.style.display='flex';" />
-                <div class="art-fallback">Иллюстрация <code>${b.src}</code> ещё не загружена в папку <code>img/</code></div>
-                <div class="art-fx ${b.fx || ''}"></div>
-                ${pinsHtml}
-              </div>
-              <figcaption class="art-caption">
-                <span>${b.caption || ''}</span>
-                <span>Нажми на [1–3]</span>
-              </figcaption>
-            </figure>
-          `;
-        }
-      });
-
-      html += '</div>';
-      root.innerHTML = html;
-
-      root.querySelectorAll('.note-trigger').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const block = ch.blocks[Number(btn.dataset.noteIdx)];
-          openSheet({
-            kicker: block.boss ? 'Разбор ритма боя' : 'Заметка на полях',
-            title: block.title,
-            html: block.html,
-            boss: !!block.boss
-          });
-        });
-      });
-
-      root.querySelectorAll('.art-pin').forEach(pin => {
-        pin.addEventListener('click', () => {
-          const art = ch.blocks[Number(pin.dataset.artIdx)];
-          const p = art.pins[Number(pin.dataset.pinIdx)];
-          SoundEngine.playSfx('pin');
-          openSheet({
-            kicker: `Деталь арта [${Number(pin.dataset.pinIdx) + 1}]`,
-            title: p.title,
-            html: `<p>${p.text}</p>`
-          });
-        });
-      });
-
-      const loaded = getLoadedIds();
-      const pos = loaded.indexOf(id);
-      const prevBtn = document.getElementById('btn-prev');
-      const nextBtn = document.getElementById('btn-next');
-      prevBtn.disabled = pos <= 0;
-      nextBtn.disabled = pos === -1 || pos >= loaded.length - 1;
-      prevBtn.onclick = () => pos > 0 && renderChapter(loaded[pos - 1]);
-      nextBtn.onclick = () => pos < loaded.length - 1 && renderChapter(loaded[pos + 1]);
-
-      window.scrollTo({ top: 0, behavior: 'instant' });
-      SoundEngine.playScene(ch.defaultScene || 'rain_hayloft');
-    }
-
-    function openToc() {
-      const html = CHAPTER_SLOTS.map(slot => {
-        const ready = !!window.BOOK_CHAPTERS[slot.id];
-        const isCurr = slot.id === currentChapterId;
-        return `
-          <button class="toc-item ${isCurr ? 'current' : ''} ${ready ? '' : 'locked'}" data-ch="${slot.id}" ${ready ? '' : 'disabled'}>
-            <span>${slot.title}</span>
-            <span>${ready ? (isCurr ? 'Читаю' : '→') : 'Скоро'}</span>
-          </button>
-        `;
-      }).join('');
-
-      openSheet({
-        kicker: 'Дневник Тревора Бельмонта (1476)',
-        title: 'Оглавление',
-        html
-      });
-
-      document.querySelectorAll('.toc-item[data-ch]').forEach(btn => {
-        if (!btn.disabled) {
-          btn.addEventListener('click', () => {
-            closeSheet();
-            renderChapter(btn.dataset.ch);
-          });
-        }
-      });
-    }
-
-    window.addEventListener('scroll', () => {
-      document.querySelectorAll('.art-viewport').forEach(vp => {
-        const rect = vp.getBoundingClientRect();
-        const vh = window.innerHeight;
-        if (rect.bottom > 0 && rect.top < vh) {
-          const progress = (rect.top + rect.height / 2) / vh - 0.5;
-          const img = vp.querySelector('.art-img');
-          if (img) img.style.transform = `translateY(${(-7 + progress * 10).toFixed(2)}%)`;
-        }
-      });
-
-      const midEl = document.elementFromPoint(window.innerWidth / 2, window.innerHeight * 0.4);
-      const sceneHost = midEl && midEl.closest('[data-scene]');
-      if (sceneHost && sceneHost.dataset.scene) {
-        SoundEngine.playScene(sceneHost.dataset.scene);
-      }
-    }, { passive: true });
-
-    document.getElementById('btn-toc').addEventListener('click', openToc);
-    document.getElementById('btn-sound').addEventListener('click', () => SoundEngine.setEnabled(!SoundEngine.enabled));
-    document.getElementById('btn-cover').addEventListener('click', () => {
-      document.getElementById('cover-screen').classList.remove('hidden');
-      if (SoundEngine.enabled) SoundEngine.playCoverMusic();
-    });
-
-    function openBook(withSound) {
-      if (withSound) {
-        SoundEngine.setEnabled(true);
-        SoundEngine.playCoverMusic();
-        setTimeout(() => {
-          document.getElementById('cover-screen').classList.add('hidden');
-          SoundEngine.fadeOutCover(2600);
-          setTimeout(() => {
-            const ch = window.BOOK_CHAPTERS[currentChapterId];
-            if (ch) SoundEngine.playScene(ch.defaultScene || 'rain_hayloft', true);
-          }, 1200);
-        }, 900);
-      } else {
-        SoundEngine.setEnabled(false);
-        document.getElementById('cover-screen').classList.add('hidden');
-      }
-    }
-
-    document.getElementById('btn-open-sound').addEventListener('click', () => openBook(true));
-    document.getElementById('btn-open-silent').addEventListener('click', () => openBook(false));
-
-    function loadAllChapters() {
-      const promises = CHAPTER_SLOTS.map(slot => new Promise(resolve => {
-        const s = document.createElement('script');
-        s.src = `chapters/${slot.id}.js?v=${Date.now()}`;
-        s.onload = () => resolve();
-        s.onerror = () => resolve();
-        document.body.appendChild(s);
-      }));
-
-      Promise.all(promises).then(() => {
-        const loaded = getLoadedIds();
-        const saved = localStorage.getItem('trevor_last_chapter');
-        const startId = (saved && window.BOOK_CHAPTERS[saved]) ? saved : loaded[0];
-        if (startId) {
-          renderChapter(startId);
-        } else {
-          document.getElementById('chapter-root').innerHTML =
-            '<p>Движок готов. Добавь первый файл главы в папку <code>chapters/</code> (например, <code>chapters/ch01.js</code>).</p>';
-        }
-      });
-    }
-
-    loadAllChapters();
-  </script>
-</body>
-</html>
+          filter.type = '
