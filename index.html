@@ -14,15 +14,12 @@
   <style>
     :root {
       --bg-leather: #14100e;
-      --bg-leather-light: #221916;
       --silver: #c9c3b8;
-      --silver-dim: #8a8275;
+      --silver-dim: #9a9082;
       --crimson: #8b1e24;
       --crimson-bright: #b52a32;
-      --parchment-bg: #e7dcc4;
-      --parchment-edge: #d7c7a6;
-      --ink: #221a14;
-      --ink-muted: #57483a;
+      --ink: #1f1610;
+      --ink-muted: #4e3f32;
       --topbar-h: 52px;
       --safe-bottom: env(safe-area-inset-bottom, 16px);
     }
@@ -39,7 +36,7 @@
       overscroll-behavior-y: none;
     }
 
-    /* ===== ОБЛОЖКА ===== */
+    /* ===== ОБЛОЖКА (ТЕКСТУРА КОЖИ) ===== */
     #cover-screen {
       position: fixed;
       inset: 0;
@@ -48,13 +45,14 @@
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: max(28px, env(safe-area-inset-top)) 22px max(28px, var(--safe-bottom));
+      padding: max(36px, env(safe-area-inset-top)) 28px max(34px, var(--safe-bottom));
       background:
-        radial-gradient(circle at 50% 35%, rgba(139, 30, 36, 0.16), transparent 60%),
-        radial-gradient(circle at 50% 50%, #241a16 0%, #140f0d 72%, #0b0807 100%);
+        radial-gradient(circle at 50% 42%, rgba(139, 30, 36, 0.18), transparent 65%),
+        url('img/ui_cover_leather.jpg') center center / cover no-repeat;
       color: var(--silver);
       text-align: center;
       transition: opacity 0.6s ease, transform 0.6s ease;
+      box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.8);
     }
 
     #cover-screen.hidden {
@@ -63,64 +61,54 @@
       transform: scale(1.03);
     }
 
-    .cover-frame {
-      position: absolute;
-      inset: 14px;
-      border: 1px solid rgba(201, 195, 184, 0.25);
-      pointer-events: none;
-    }
-
-    .cover-frame::before {
-      content: "";
-      position: absolute;
-      inset: 5px;
-      border: 1px solid rgba(201, 195, 184, 0.12);
-    }
-
     .cover-top {
-      margin-top: 10px;
+      margin-top: 14px;
       letter-spacing: 0.22em;
       font-family: 'Cinzel', serif;
       font-size: 11px;
       color: var(--silver-dim);
       text-transform: uppercase;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
     }
 
     .cover-center {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 18px;
-      max-width: 340px;
+      gap: 16px;
+      max-width: 310px;
     }
 
     .crest-wrap {
-      width: 116px;
-      height: 116px;
+      width: 112px;
+      height: 112px;
       display: flex;
       align-items: center;
       justify-content: center;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(201,195,184,0.09) 0%, transparent 70%);
-      filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.75));
+      background: radial-gradient(circle, rgba(0, 0, 0, 0.55) 0%, transparent 72%);
+      filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.95));
     }
 
     .cover-title {
       font-family: 'Cinzel', serif;
-      font-size: 25px;
+      font-size: 24px;
       line-height: 1.25;
       letter-spacing: 0.08em;
       margin: 0;
-      color: #dfd8ca;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+      color: #e4ddd0;
+      text-shadow:
+        0 2px 6px rgba(0, 0, 0, 0.95),
+        0 0 18px rgba(201, 195, 184, 0.2);
     }
 
     .cover-sub {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
       font-size: 18px;
-      color: var(--silver-dim);
+      color: #bdb3a3;
       margin: 0;
+      text-shadow: 0 2px 5px rgba(0, 0, 0, 0.95);
     }
 
     .cover-actions {
@@ -128,31 +116,35 @@
       flex-direction: column;
       gap: 10px;
       width: 100%;
-      max-width: 280px;
+      max-width: 260px;
       z-index: 2;
+      margin-bottom: 10px;
     }
 
     .btn-clasp {
       appearance: none;
-      border: 1px solid rgba(201, 195, 184, 0.55);
-      background: linear-gradient(180deg, #321819 0%, #1e0e0f 100%);
-      color: #ece5d8;
+      border: 1px solid rgba(201, 195, 184, 0.5);
+      background: linear-gradient(180deg, #3a1a1c 0%, #190b0c 100%);
+      color: #f0e8da;
       font-family: 'Cinzel', serif;
-      font-size: 14px;
+      font-size: 13px;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      padding: 14px 18px;
+      padding: 14px 16px;
       border-radius: 4px;
       cursor: pointer;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.12);
+      box-shadow:
+        0 6px 20px rgba(0, 0, 0, 0.85),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
     }
 
     .btn-clasp:active { transform: scale(0.98); }
 
     .btn-ghost {
       appearance: none;
-      border: 1px solid rgba(201, 195, 184, 0.25);
-      background: rgba(20, 16, 14, 0.6);
+      border: 1px solid rgba(201, 195, 184, 0.22);
+      background: rgba(12, 9, 8, 0.82);
       color: var(--silver-dim);
       font-family: 'PT Serif', serif;
       font-size: 13px;
@@ -161,7 +153,7 @@
       cursor: pointer;
     }
 
-    /* ===== ВЕРХНЯЯ ПАНЕЛЬ (52px) ===== */
+    /* ===== ВЕРХНЯЯ ПАНЕЛЬ ===== */
     .topbar {
       position: sticky;
       top: 0;
@@ -171,8 +163,9 @@
       align-items: center;
       justify-content: space-between;
       padding: 0 12px;
-      background: linear-gradient(180deg, #1a1412 0%, #120e0c 100%);
-      border-bottom: 1px solid rgba(201, 195, 184, 0.22);
+      background: linear-gradient(180deg, #1b1411 0%, #0e0a09 100%);
+      border-bottom: 1px solid rgba(201, 195, 184, 0.16);
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.65);
       color: var(--silver);
     }
 
@@ -195,8 +188,8 @@
 
     .icon-btn {
       appearance: none;
-      border: 1px solid rgba(201, 195, 184, 0.22);
-      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(201, 195, 184, 0.2);
+      background: rgba(0, 0, 0, 0.35);
       color: var(--silver);
       height: 34px;
       min-width: 34px;
@@ -212,18 +205,33 @@
 
     .icon-btn.active {
       border-color: var(--crimson-bright);
-      background: rgba(139, 30, 36, 0.3);
+      background: rgba(139, 30, 36, 0.45);
       color: #fff;
     }
 
-    /* ===== ПЕРГАМЕНТ (100% ШИРИНЫ, EDGE-TO-EDGE) ===== */
+    /* ===== ФИКСИРОВАННЫЙ ФОН ПЕРГАМЕНТА (НЕ ОБРЫВАЕТСЯ НА ДЛИННЫХ ГЛАВАХ) ===== */
+    #parchment-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background: url('img/ui_page_parchment.jpg') center center / cover no-repeat;
+      pointer-events: none;
+    }
+
+    #parchment-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(245, 236, 214, 0.14) 0%, rgba(20, 12, 6, 0.22) 100%);
+    }
+
+    /* ===== СЛОЙ ТЕКСТА ===== */
     #reader-wrap {
+      position: relative;
+      z-index: 1;
       width: 100%;
       min-height: calc(100vh - var(--topbar-h));
-      background:
-        radial-gradient(ellipse at top, rgba(255, 248, 232, 0.35), transparent 60%),
-        linear-gradient(90deg, var(--parchment-edge) 0%, var(--parchment-bg) 4%, var(--parchment-bg) 96%, var(--parchment-edge) 100%);
-      padding: 22px 20px calc(56px + var(--safe-bottom));
+      padding: 24px 24px calc(56px + var(--safe-bottom));
     }
 
     .chapter-part {
@@ -240,7 +248,7 @@
       font-size: 29px;
       font-weight: 700;
       line-height: 1.15;
-      color: #1c140e;
+      color: #170d05;
       margin: 0 0 10px;
     }
 
@@ -250,17 +258,18 @@
       color: var(--ink-muted);
       padding-bottom: 14px;
       margin: 0 0 20px;
-      border-bottom: 1px solid rgba(34, 26, 20, 0.22);
+      border-bottom: 1px solid rgba(31, 22, 16, 0.22);
     }
 
     .prose p {
-      font-size: 17px;
-      line-height: 1.66;
-      margin: 0 0 15px;
+      font-size: 17.5px;
+      line-height: 1.68;
+      margin: 0 0 16px;
       text-align: left;
       hyphens: auto;
       -webkit-hyphens: auto;
       color: var(--ink);
+      mix-blend-mode: multiply;
     }
 
     .prose p.scene-break {
@@ -271,31 +280,31 @@
       font-size: 15px;
     }
 
-    /* Кнопка заметки на полях прямо в тексте */
+    /* Заметка на полях */
     .note-trigger {
       display: flex;
       align-items: center;
       justify-content: space-between;
       width: 100%;
-      margin: 18px 0;
-      padding: 12px 14px;
-      background: rgba(34, 26, 20, 0.06);
-      border: 1px solid rgba(34, 26, 20, 0.22);
-      border-left: 3px solid #5c4632;
+      margin: 20px 0;
+      padding: 13px 14px;
+      background: rgba(31, 22, 16, 0.06);
+      border: 1px solid rgba(31, 22, 16, 0.24);
+      border-left: 3px solid #4a3828;
       border-radius: 3px;
       text-align: left;
       font-family: 'Cormorant Garamond', serif;
       font-size: 17px;
       font-weight: 600;
-      color: #2b2017;
+      color: #241810;
       cursor: pointer;
     }
 
     .note-trigger.boss-note {
       background: rgba(139, 30, 36, 0.08);
-      border-color: rgba(139, 30, 36, 0.35);
+      border-color: rgba(139, 30, 36, 0.34);
       border-left: 4px solid var(--crimson);
-      color: #5e1116;
+      color: #551115;
     }
 
     .note-badge {
@@ -310,12 +319,13 @@
 
     /* ===== ЖИВЫЕ ИЛЛЮСТРАЦИИ ===== */
     .art-block {
-      margin: 24px -20px;
-      background: #14100e;
-      border-top: 2px solid #2b2019;
-      border-bottom: 2px solid #2b2019;
+      margin: 26px -24px;
+      background: #090706;
+      border-top: 3px solid #1c1511;
+      border-bottom: 3px solid #1c1511;
       overflow: hidden;
       position: relative;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.48);
     }
 
     .art-viewport {
@@ -323,7 +333,7 @@
       width: 100%;
       aspect-ratio: 3 / 2;
       overflow: hidden;
-      background: #120d0c;
+      background: #0a0706;
     }
 
     .art-img {
@@ -342,14 +352,13 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 24px;
       text-align: center;
       color: var(--silver-dim);
       font-size: 13px;
-      background: radial-gradient(circle, #241917, #110c0b);
+      background: radial-gradient(circle, #241917, #0b0706);
     }
 
-    /* Атмосферные слои поверх арта */
     .art-fx {
       position: absolute;
       inset: 0;
@@ -357,36 +366,36 @@
     }
 
     .art-fx.fx-amber {
-      background: radial-gradient(circle at 65% 60%, rgba(255, 168, 66, 0.16), transparent 55%);
-      animation: flicker 3.4s infinite ease-in-out;
+      background: radial-gradient(circle at 65% 60%, rgba(255, 140, 40, 0.16), transparent 60%);
+      animation: flicker 4s infinite ease-in-out;
     }
 
     .art-fx.fx-crimson {
-      background: radial-gradient(circle at 82% 20%, rgba(196, 48, 56, 0.2), transparent 50%);
-      animation: pulseMoon 5s infinite ease-in-out;
+      background: radial-gradient(circle at 82% 20%, rgba(196, 40, 48, 0.18), transparent 55%);
+      animation: pulseMoon 6s infinite ease-in-out;
     }
 
     @keyframes flicker {
-      0%, 100% { opacity: 0.65; }
+      0%, 100% { opacity: 0.5; }
       45% { opacity: 1; }
-      55% { opacity: 0.55; }
-      75% { opacity: 0.9; }
+      55% { opacity: 0.4; }
+      75% { opacity: 0.8; }
     }
 
     @keyframes pulseMoon {
-      0%, 100% { opacity: 0.55; }
+      0%, 100% { opacity: 0.4; }
       50% { opacity: 1; }
     }
 
-    /* Интерактивные метки [1-3] */
     .art-pin {
+      appearance: none;
       position: absolute;
       transform: translate(-50%, -50%);
       width: 28px;
       height: 28px;
       border-radius: 50%;
-      border: 1.5px solid #e6dcc8;
-      background: rgba(139, 30, 36, 0.88);
+      border: 1.5px solid #ece2cc;
+      background: rgba(139, 30, 36, 0.9);
       color: #fff;
       font-family: 'Cinzel', serif;
       font-size: 12px;
@@ -395,36 +404,37 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 0 0 4px rgba(139, 30, 36, 0.35), 0 3px 8px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 0 0 3px rgba(139, 30, 36, 0.4), 0 4px 10px rgba(0, 0, 0, 0.85);
       z-index: 5;
     }
 
     .art-caption {
-      padding: 8px 16px;
+      padding: 9px 16px;
       font-size: 12px;
       font-style: italic;
       color: var(--silver-dim);
-      background: #14100e;
+      background: #0f0b09;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+      border-top: 1px solid #15100d;
     }
 
-    /* Навигация между главами */
     .chapter-nav {
       display: flex;
       gap: 10px;
-      margin-top: 32px;
-      padding-top: 18px;
-      border-top: 1px solid rgba(34, 26, 20, 0.25);
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(31, 22, 16, 0.22);
     }
 
     .nav-btn {
+      appearance: none;
       flex: 1;
-      padding: 12px 10px;
-      border: 1px solid rgba(34, 26, 20, 0.35);
-      background: rgba(34, 26, 20, 0.06);
+      padding: 13px 10px;
+      border: 1px solid rgba(31, 22, 16, 0.3);
+      background: rgba(31, 22, 16, 0.05);
       color: var(--ink);
       font-family: 'Cinzel', serif;
       font-size: 12px;
@@ -434,12 +444,12 @@
 
     .nav-btn:disabled { opacity: 0.35; cursor: default; }
 
-    /* ===== ВЫЕЗЖАЮЩАЯ ШТОРКА (ЗАМЕТКИ И ОГЛАВЛЕНИЕ) ===== */
+    /* ===== ШТОРКА (ПЕРГАМЕНТ) ===== */
     .sheet-backdrop {
       position: fixed;
       inset: 0;
       z-index: 80;
-      background: rgba(8, 6, 5, 0.68);
+      background: rgba(6, 4, 3, 0.75);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease;
@@ -458,20 +468,24 @@
       z-index: 90;
       max-height: 78vh;
       overflow-y: auto;
-      background: #ece2cc;
+      background:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.06) 0%, transparent 8%),
+        url('img/ui_page_parchment.jpg') center center / cover no-repeat;
       color: var(--ink);
-      border-top: 2px solid #2b2019;
+      border-top: 3px solid #281a11;
       border-radius: 14px 14px 0 0;
-      padding: 14px 20px calc(22px + var(--safe-bottom));
+      padding: 14px 22px calc(24px + var(--safe-bottom));
       transform: translateY(105%);
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.7);
     }
 
     .bottom-sheet.open { transform: translateY(0); }
 
     .bottom-sheet.boss-sheet {
-      background: #efe2da;
+      background:
+        radial-gradient(ellipse at top, rgba(139, 30, 36, 0.14), transparent 70%),
+        url('img/ui_page_parchment.jpg') center center / cover no-repeat;
       border-top: 3px solid var(--crimson);
     }
 
@@ -479,7 +493,7 @@
       width: 40px;
       height: 4px;
       border-radius: 2px;
-      background: rgba(34, 26, 20, 0.28);
+      background: rgba(31, 22, 16, 0.28);
       margin: 0 auto 14px;
     }
 
@@ -500,17 +514,18 @@
     }
 
     .sheet-body {
-      font-size: 16px;
+      font-size: 16.5px;
       line-height: 1.55;
     }
 
     .toc-item {
+      appearance: none;
       width: 100%;
       text-align: left;
-      padding: 11px 12px;
+      padding: 12px 14px;
       margin-bottom: 8px;
-      border: 1px solid rgba(34, 26, 20, 0.2);
-      background: rgba(255, 255, 255, 0.35);
+      border: 1px solid rgba(31, 22, 16, 0.2);
+      background: rgba(255, 250, 238, 0.38);
       border-radius: 4px;
       cursor: pointer;
       display: flex;
@@ -537,7 +552,6 @@
 
   <!-- ОБЛОЖКА ДНЕВНИКА -->
   <section id="cover-screen">
-    <div class="cover-frame"></div>
     <div class="cover-top">Валахия · Осень — Зима 1476</div>
     <div class="cover-center">
       <div class="crest-wrap" aria-hidden="true">
@@ -570,6 +584,9 @@
     </div>
   </header>
 
+  <!-- ПОДЛОЖКА ПЕРГАМЕНТА -->
+  <div id="parchment-bg" aria-hidden="true"></div>
+
   <!-- ТЕКСТ ГЛАВЫ -->
   <main id="reader-wrap">
     <div id="chapter-root">
@@ -594,7 +611,6 @@
   <audio id="cover-music" src="audio/vampirevania.mp3" loop preload="auto"></audio>
 
   <script>
-    // ===== РЕЕСТР ГЛАВ =====
     window.BOOK_CHAPTERS = {};
     window.registerChapter = function (chapterObj) {
       window.BOOK_CHAPTERS[chapterObj.id] = chapterObj;
@@ -622,7 +638,6 @@
       { id: 'ch18', title: 'Глава 18. Последняя запись этой зимы' }
     ];
 
-    // ===== ЗВУКОВОЙ ДВИЖОК (МУЗЫКА ОБЛОЖКИ + WEB AUDIO API) =====
     const SoundEngine = {
       enabled: false,
       ctx: null,
@@ -771,7 +786,6 @@
       }
     };
 
-    // ===== ШТОРКА (ЗАМЕТКИ, РЕПЛИКИ АРТОВ, ОГЛАВЛЕНИЕ) =====
     const sheet = document.getElementById('bottom-sheet');
     const backdrop = document.getElementById('sheet-backdrop');
 
@@ -794,7 +808,6 @@
 
     backdrop.addEventListener('click', closeSheet);
 
-    // ===== РЕНДЕР ГЛАВЫ =====
     let currentChapterId = null;
 
     function getLoadedIds() {
@@ -895,7 +908,6 @@
       SoundEngine.playScene(ch.defaultScene || 'rain_hayloft');
     }
 
-    // ===== ОГЛАВЛЕНИЕ =====
     function openToc() {
       const html = CHAPTER_SLOTS.map(slot => {
         const ready = !!window.BOOK_CHAPTERS[slot.id];
@@ -924,7 +936,6 @@
       });
     }
 
-    // ===== ПАРАЛЛАКС И СМЕНА ЗВУКОВЫХ СЦЕН ПРИ СКРОЛЛЕ =====
     window.addEventListener('scroll', () => {
       document.querySelectorAll('.art-viewport').forEach(vp => {
         const rect = vp.getBoundingClientRect();
@@ -943,7 +954,6 @@
       }
     }, { passive: true });
 
-    // ===== КНОПКИ ИНТЕРФЕЙСА =====
     document.getElementById('btn-toc').addEventListener('click', openToc);
     document.getElementById('btn-sound').addEventListener('click', () => SoundEngine.setEnabled(!SoundEngine.enabled));
     document.getElementById('btn-cover').addEventListener('click', () => {
@@ -972,7 +982,6 @@
     document.getElementById('btn-open-sound').addEventListener('click', () => openBook(true));
     document.getElementById('btn-open-silent').addEventListener('click', () => openBook(false));
 
-    // ===== АВТОЗАГРУЗКА ВСЕХ ФАЙЛОВ ГЛАВ =====
     function loadAllChapters() {
       const promises = CHAPTER_SLOTS.map(slot => new Promise(resolve => {
         const s = document.createElement('script');
