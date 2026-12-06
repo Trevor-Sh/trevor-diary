@@ -143,7 +143,7 @@ window.registerChapter({
     },
     {
       type: 'art',
-      src: 'img/02_GIF_mill_fight.gif',
+      src: 'img/2_gif_mill_fight.gif',
       caption: 'Удар кнута сквозь облако мучной пыли — серебро против когтей в тесноте мельницы.',
       fx: 'fx-crimson',
       scene: 'boss',
