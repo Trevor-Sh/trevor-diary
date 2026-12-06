@@ -320,18 +320,15 @@
     .art-viewport {
       position: relative;
       width: 100%;
-      aspect-ratio: 3 / 2;
+      min-height: 140px;
       overflow: hidden;
       background: #0a0706;
     }
 
     .art-img {
       width: 100%;
-      height: 114%;
-      object-fit: cover;
+      height: auto;
       display: block;
-      transform: translateY(-7%);
-      will-change: transform;
       transition: opacity 0.4s ease;
     }
 
@@ -973,16 +970,6 @@
     };
 
     window.addEventListener('scroll', () => {
-      document.querySelectorAll('.art-viewport').forEach(vp => {
-        const rect = vp.getBoundingClientRect();
-        const vh = window.innerHeight;
-        if (rect.bottom > 0 && rect.top < vh) {
-          const progress = (rect.top + rect.height / 2) / vh - 0.5;
-          const img = vp.querySelector('.art-img');
-          if (img) img.style.transform = `translateY(${(-7 + progress * 10).toFixed(2)}%)`;
-        }
-      });
-
       const midEl = document.elementFromPoint(window.innerWidth / 2, window.innerHeight * 0.4);
       const sceneHost = midEl && midEl.closest('[data-scene]');
       if (sceneHost && sceneHost.dataset.scene) {
