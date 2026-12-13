@@ -486,19 +486,6 @@
       }
     }
 
-    .art-caption {
-      padding: 9px 16px;
-      font-family: 'Marck Script', cursive;
-      font-size: 16px;
-      color: var(--silver-dim);
-      background: #0f0b09;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      border-top: 1px solid #15100d;
-    }
-
     .chapter-nav {
       display: flex;
       gap: 10px;
@@ -1157,10 +1144,6 @@
             ? `<video class="art-img art-video" src="${b.src}" autoplay loop muted playsinline webkit-playsinline preload="auto" aria-label="${safeCaption}" onerror="handleMediaError(this)"></video>`
             : `<img class="art-img" src="${b.src}" alt="${safeCaption}" decoding="async" onerror="handleMediaError(this)" />`;
 
-          const pinHint = (b.pins && b.pins.length)
-            ? (b.pins.length === 1 ? 'Нажми на [1]' : `Нажми на [1–${b.pins.length}]`)
-            : '';
-
           html += `
             <figure class="art-block" data-scene="${b.scene || ch.defaultScene || ''}">
               <div class="art-viewport">
@@ -1169,10 +1152,6 @@
                 <div class="art-fx ${b.fx || ''}"></div>
                 ${pinsHtml}
               </div>
-              <figcaption class="art-caption">
-                <span>${b.caption || ''}</span>
-                <span>${pinHint}</span>
-              </figcaption>
             </figure>
           `;
         }
